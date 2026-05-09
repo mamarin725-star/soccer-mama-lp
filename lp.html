@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>結果が出るサッカーママ育成アカデミー | 夏目りか</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+    /* ===== VARIABLES ===== */
+    :root {
+      --accent:       #3aa8a0;
+      --accent-light: #e4f5f3;
+      --text:         #1e1e1e;
+      --text-sub:     #6a6a6a;
+      --text-light:   #aaaaaa;
+      --bg:           #f7fcfb;
+      --bg-alt:       #edf7f5;
+      --border:       #c8e6e3;
+      --white:        #ffffff;
+      --radius-s:     8px;
+      --radius-l:     16px;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== BASE ===== */
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .container-wide {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(28px, 7vw, 48px);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    h3 {
+      font-size: clamp(17px, 4vw, 20px);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 0; }
+    @media (max-width: 600px) { section { padding: 56px 0; } }
+
+    .section-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-head { margin-bottom: 48px; }
+    .section-head p {
+      margin-top: 16px;
+      font-size: 16px;
+      color: var(--text-sub);
+      line-height: 1.9;
+    }
+
+    /* ===== CTA BUTTON ===== */
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: clamp(15px, 3vw, 17px);
+      font-weight: 700;
+      padding: 18px 48px;
+      border-radius: 40px;
+      letter-spacing: 0.5px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 32px;
+      border-radius: 40px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--accent); color: var(--white); }
+
+    .btn-note {
+      font-size: 12px;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: var(--white);
+      overflow: hidden;
+    }
+    .hero-photos {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2px;
+    }
+    .hero-photos figure {
+      overflow: hidden;
+      height: 100%;
+    }
+    .hero-photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(15,10,12,0.10) 0%,
+        rgba(15,10,12,0.50) 55%,
+        rgba(15,10,12,0.82) 100%
+      );
+    }
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      padding: 0 32px 64px;
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      font-weight: 400;
+      opacity: 0.75;
+      margin-bottom: 20px;
+    }
+    .hero h1 { margin-bottom: 24px; }
+    .hero h1 em {
+      font-style: normal;
+      color: #f9b4c2;
+    }
+    .hero-desc {
+      font-size: clamp(14px, 2vw, 16px);
+      line-height: 2;
+      opacity: 0.88;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+    .hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .btn-hero {
+      display: inline-block;
+      background: var(--white);
+      color: var(--accent);
+      font-size: clamp(15px, 3vw, 17px);
+      font-weight: 700;
+      padding: 18px 48px;
+      border-radius: 40px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-hero:hover { opacity: 0.9; transform: translateY(-2px); }
+    .hero-price-note {
+      font-size: 12px;
+      opacity: 0.65;
+    }
+    @media (max-width: 540px) {
+      .hero-body { padding: 0 20px 48px; }
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider-line {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ===== PROFILE ===== */
+    .profile-section { background: var(--white); }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .profile-photo {
+      width: 220px;
+      height: 280px;
+      border-radius: var(--radius-l);
+      overflow: hidden;
+    }
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .profile-right {}
+    .profile-name-block { margin-bottom: 24px; }
+    .profile-name-block h2 {
+      font-size: clamp(24px, 4vw, 30px);
+      margin-bottom: 4px;
+    }
+    .profile-name-block p {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+    .profile-name-block a {
+      font-size: 13px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent-light);
+      padding-bottom: 1px;
+    }
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 5px 14px;
+      border-radius: 40px;
+    }
+    .profile-text {
+      font-size: 16px;
+      line-height: 1.95;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .profile-text p + p { margin-top: 16px; }
+    .profile-text strong { color: var(--accent); }
+
+    @media (max-width: 620px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .profile-photo {
+        width: 160px;
+        height: 200px;
+        margin: 0 auto;
+      }
+      .profile-right { text-align: center; }
+      .profile-tags { justify-content: center; }
+      .profile-text { text-align: left; }
+    }
+
+    /* ===== ACHIEVEMENTS ===== */
+    .achievements-section { background: var(--bg-alt); }
+
+    .ach-grid {
+      display: grid;
+      gap: 64px;
+    }
+    @media (max-width: 600px) {
+      .ach-grid { gap: 48px; }
+    }
+
+    .ach-card {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 48px;
+      align-items: center;
+    }
+    .ach-card.reverse {
+      grid-template-columns: 280px 1fr;
+    }
+    .ach-card.reverse .ach-photo { order: -1; }
+
+    .ach-photo {
+      border-radius: var(--radius-l);
+      overflow: hidden;
+      height: 320px;
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .ach-photo.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .ach-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .ach-top {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ach-child {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--accent);
+    }
+    .ach-title {
+      font-size: clamp(15px, 3vw, 17px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .ach-body {
+      display: grid;
+      gap: 20px;
+    }
+    .ach-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+    .ach-flow {
+      display: grid;
+      gap: 0;
+      padding-left: 12px;
+      border-left: 2px solid var(--border);
+    }
+    .ach-flow-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      position: relative;
+    }
+    .ach-flow-item:last-child { border-bottom: none; }
+    .ach-flow-item::before {
+      content: '';
+      position: absolute;
+      left: -17px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      border: 2px solid var(--white);
+      flex-shrink: 0;
+    }
+    .ach-flow-item.current::before {
+      background: var(--accent);
+    }
+    .ach-flow-item span {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    .ach-flow-item.current span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .ach-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ach-list li {
+      font-size: 13px;
+      color: var(--text-sub);
+      background: var(--white);
+      padding: 4px 14px;
+      border-radius: 40px;
+      border: 1px solid var(--border);
+      line-height: 1.6;
+    }
+    .ach-list li.highlight {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: var(--accent-light);
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .ach-card,
+      .ach-card.reverse {
+        grid-template-columns: 1fr;
+      }
+      .ach-card.reverse .ach-photo { order: 0; }
+      .ach-photo { height: 240px; }
+    }
+
+    /* ===== CHILDREN PHOTOS ===== */
+    .children-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2px;
+      height: 340px;
+    }
+    .children-photos figure {
+      overflow: hidden;
+    }
+    .children-photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+    @media (max-width: 540px) {
+      .children-photos { height: 220px; }
+    }
+
+    /* ===== PAIN ===== */
+    .pain-section { background: var(--white); }
+
+    .pain-list {
+      list-style: none;
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+    .pain-list li {
+      font-size: 16px;
+      line-height: 1.8;
+      padding: 20px 0 20px 24px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      color: var(--text);
+    }
+    .pain-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 28px;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .pain-close {
+      margin-top: 48px;
+      text-align: center;
+      padding: 40px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-l);
+      background: var(--bg-alt);
+    }
+    .pain-close p {
+      font-size: 16px;
+      line-height: 2;
+      color: var(--text-sub);
+    }
+    .pain-close strong {
+      display: block;
+      margin-top: 12px;
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(18px, 4vw, 22px);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ===== MID CTA ===== */
+    .mid-cta {
+      background: var(--accent);
+      padding: 56px 24px;
+      text-align: center;
+      color: var(--white);
+    }
+    .mid-cta h2 {
+      color: var(--white);
+      font-size: clamp(18px, 4vw, 24px);
+      margin-bottom: 8px;
+    }
+    .mid-cta p {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 28px;
+    }
+    .btn-mid {
+      display: inline-block;
+      background: var(--white);
+      color: var(--accent);
+      font-size: clamp(15px, 3vw, 17px);
+      font-weight: 700;
+      padding: 18px 48px;
+      border-radius: 40px;
+      transition: opacity 0.2s;
+    }
+    .btn-mid:hover { opacity: 0.9; }
+
+    /* ===== BENEFITS ===== */
+    .benefits-section { background: var(--bg-alt); }
+
+    .benefit-lead {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(18px, 4vw, 22px);
+      line-height: 1.8;
+      text-align: center;
+      margin-bottom: 48px;
+      color: var(--text);
+    }
+    .benefit-lead em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .benefit-list {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+    }
+    .benefit-item {
+      background: var(--white);
+      border-radius: var(--radius-s);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .benefit-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0.35;
+      line-height: 1;
+      padding-top: 4px;
+    }
+    .benefit-content strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .benefit-content p {
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    .benefit-close {
+      margin-top: 48px;
+      text-align: center;
+    }
+    .benefit-close p {
+      font-size: 16px;
+      color: var(--text-sub);
+      line-height: 2;
+      margin-bottom: 8px;
+    }
+    .benefit-close strong {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(18px, 4vw, 22px);
+      color: var(--text);
+    }
+
+    /* ===== CURRICULUM ===== */
+    .curriculum-section { background: var(--white); }
+
+    .curriculum-grid {
+      display: grid;
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-l);
+      overflow: hidden;
+      background: var(--border);
+    }
+    .c-card {
+      background: var(--white);
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 3px 1fr;
+      gap: 20px;
+    }
+    .c-accent-bar { background: var(--accent); border-radius: 2px; }
+    .c-content h3 {
+      font-size: clamp(16px, 3vw, 18px);
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .c-content p {
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.85;
+    }
+    .c-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: var(--accent);
+      color: var(--white);
+      padding: 3px 10px;
+      border-radius: 40px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ===== VOICE ===== */
+    .voice-section { background: var(--bg-alt); }
+    .voice-placeholder {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-l);
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .voice-placeholder p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 2;
+    }
+
+    /* ===== PRICE ===== */
+    .price-section { background: var(--white); }
+
+    .price-layout {
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius-l);
+      overflow: hidden;
+    }
+    .price-top {
+      background: var(--accent);
+      color: var(--white);
+      text-align: center;
+      padding: 40px 24px;
+    }
+    .price-top h2 {
+      color: var(--white);
+      font-size: clamp(18px, 4vw, 22px);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .price-figures {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .price-original {
+      font-size: 16px;
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+    .price-arrow { font-size: 20px; opacity: 0.6; }
+    .price-main {
+      font-size: clamp(44px, 9vw, 64px);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .price-main span { font-size: clamp(20px, 4vw, 26px); }
+    .price-note { font-size: 13px; opacity: 0.75; margin-top: 8px; }
+
+    .price-bottom {
+      padding: 32px;
+      background: var(--white);
+    }
+    .price-includes {
+      list-style: none;
+      display: grid;
+      gap: 0;
+      margin-bottom: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .price-includes li {
+      font-size: 15px;
+      color: var(--text);
+      padding: 16px 0 16px 20px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      line-height: 1.6;
+    }
+    .price-includes li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 22px;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .price-cta { text-align: center; }
+    .price-sub { font-size: 12px; color: var(--text-light); margin-top: 12px; }
+
+    /* ===== FAQ ===== */
+    .faq-section { background: var(--bg-alt); }
+
+    .faq-list {
+      list-style: none;
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 24px 0 24px 32px;
+      position: relative;
+      line-height: 1.7;
+    }
+    .faq-q::before {
+      content: 'Q';
+      position: absolute;
+      left: 0;
+      top: 24px;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .faq-a {
+      font-size: 15px;
+      color: var(--text-sub);
+      padding: 0 0 24px 32px;
+      position: relative;
+      line-height: 1.85;
+    }
+    .faq-a::before {
+      content: 'A';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 16px;
+      color: var(--text-light);
+      font-weight: 700;
+    }
+
+    /* ===== FINAL CTA ===== */
+    .final-section {
+      background: var(--white);
+      text-align: center;
+      padding: 96px 24px;
+    }
+    @media (max-width: 600px) { .final-section { padding: 64px 20px; } }
+    .final-section h2 { margin-bottom: 16px; }
+    .final-section .lead {
+      font-size: 16px;
+      color: var(--text-sub);
+      line-height: 2;
+      margin-bottom: 40px;
+    }
+    .price-badge {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 8px 24px;
+      margin-bottom: 32px;
+    }
+    .price-badge strong { color: var(--accent); }
+
+    /* ===== END PHOTO ===== */
+    .end-photo {
+      display: flex;
+      justify-content: center;
+      padding: 32px 0;
+    }
+    .end-photo img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #18181b;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 12px;
+      line-height: 2.2;
+    }
+    footer a { color: rgba(255,255,255,0.55); }
+
+  </style>
+</head>
+<body>
+
+<!-- ======== HERO ======== -->
+<section class="hero">
+  <div class="hero-photos">
+    <figure><img src="moniter_lp/imajes/IMG_5685.JPG" alt="夏目りか サッカー現役時代"></figure>
+    <figure><img src="moniter_lp/imajes/IMG_3837.JPG" alt="子どものサッカー試合"></figure>
+    <figure><img src="moniter_lp/imajes/IMG_5191.JPG" alt="子どものサッカー試合"></figure>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-body">
+    <p class="hero-eyebrow">夏目りか / 選ばれる子を育てるサッカーママ</p>
+    <h1>
+      子ども3人全員を<br>
+      J下部組織に合格させた<br>
+      <em>サポートの在り方</em>を、<br>
+      1ヶ月で学ぶ。
+    </h1>
+    <p class="hero-desc">
+      月3回のZOOM＋月1回のランチ会で、<br>
+      子どもへの関わり方・環境の整え方・食事管理を整えていきます。
+    </p>
+    <div class="hero-cta">
+      <a href="https://lin.ee/WUN9iAu" class="btn-hero">LINEで申し込む・相談する</a>
+      <span class="hero-price-note">初回限定価格 30,000円（通常 50,000円）</span>
+    </div>
+  </div>
+</section>
+<hr class="divider-line">
+
+
+<!-- ======== PROFILE ======== -->
+<section class="profile-section">
+  <div class="container">
+    <span class="section-label">PROFILE</span>
+    <div class="profile-layout">
+      <div class="profile-photo">
+        <img src="moniter_lp/imajes/IMG_0167--.jpg" alt="夏目りか">
+      </div>
+      <div class="profile-right">
+        <div class="profile-name-block">
+          <h2>夏目 りか</h2>
+          <p>選ばれる子を育てるサッカーママ</p>
+          <p><a href="https://www.instagram.com/rika_athlete_mama_supportdiary" target="_blank">@rika_athlete_mama_supportdiary</a></p>
+        </div>
+        <div class="profile-tags">
+          <span class="tag">サッカーママ歴17年</span>
+          <span class="tag">子ども3人全員 J下部合格</span>
+          <span class="tag">2026 サカママサポーター</span>
+          <span class="tag">アロマコンディショニング協会 パパママトレーナー</span>
+          <span class="tag">他家庭でもJ下部合格の実績あり</span>
+        </div>
+        <div class="profile-text">
+          <p>サッカーの知識はゼロからのスタートでした。子どもがボールを蹴り始めた日から17年間、試行錯誤を重ねながら「結果が出るサポートの在り方」を学んできました。</p>
+          <p>先輩ママさんへの相談、サッカー関係者からのアドバイス、食事・睡眠・メンタルの研究。本気で取り組んだからこそ得られた情報と人脈を積み重ねた結果、子ども3人全員をJ下部組織に合格させることができました。</p>
+          <p>17年間かけて気づいたのは、<strong>子どもの結果を変えるのは、お母さんの在り方だ</strong>ということです。同じサポート方法を共有したご家族のお子さんもJ下部合格を果たしており、その再現性をもとにあなたに合ったアドバイスをお届けします。</p>
+          <p><!-- ここにりかさんのエピソード（苦労した出来事・転機になった体験など）があれば追加してください --></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider-line">
+
+
+<!-- ======== ACHIEVEMENTS ======== -->
+<section class="achievements-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">CHILDREN'S ACHIEVEMENTS</span>
+      <h2>子ども3人の経歴</h2>
+      <p>知識ゼロのサッカーママが育てた、3人の選手たちの実績です。</p>
+    </div>
+
+    <div class="ach-grid">
+
+      <!-- 長女：テキスト左・写真右 -->
+      <div class="ach-card">
+        <div class="ach-content">
+          <div class="ach-top">
+            <span class="ach-child">長女</span>
+            <h3 class="ach-title">三菱重工浦和レッズレディース ユース</h3>
+          </div>
+          <div class="ach-body">
+            <div>
+              <p class="ach-section-label">CAREER</p>
+              <div class="ach-flow">
+                <div class="ach-flow-item"><span>八潮FC</span></div>
+                <div class="ach-flow-item"><span>大森FC</span></div>
+                <div class="ach-flow-item"><span>浦和レッズレディース ジュニアユース</span></div>
+                <div class="ach-flow-item current"><span>浦和レッズレディース ユース</span></div>
+              </div>
+            </div>
+            <div>
+              <p class="ach-section-label">TOSEN / REPRESENTATIVE</p>
+              <div class="ach-flow">
+                <div class="ach-flow-item"><span>フットボールフューチャープログラム</span></div>
+                <div class="ach-flow-item"><span>東京女子トレセン U12</span></div>
+                <div class="ach-flow-item"><span>東京トレセン U12</span></div>
+                <div class="ach-flow-item"><span>JFAエリート</span></div>
+                <div class="ach-flow-item"><span>U15 サッカー女子日本代表</span></div>
+                <div class="ach-flow-item current"><span>栃木国体 東京都選抜少年少女の部 優勝</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ach-photo">
+          <img src="moniter_lp/imajes/IMG_1241.JPG" alt="長女" style="object-position: left bottom;">
+        </div>
+      </div>
+
+      <!-- 次女：写真左・テキスト右 -->
+      <div class="ach-card reverse">
+        <div class="ach-content">
+          <div class="ach-top">
+            <span class="ach-child">次女</span>
+            <h3 class="ach-title">三菱重工浦和レッズレディース ジュニアユース</h3>
+          </div>
+          <div class="ach-body">
+            <div>
+              <p class="ach-section-label">CAREER</p>
+              <div class="ach-flow">
+                <div class="ach-flow-item"><span>大森FC</span></div>
+                <div class="ach-flow-item current"><span>浦和レッズレディース ジュニアユース</span></div>
+              </div>
+            </div>
+            <div>
+              <p class="ach-section-label">TOSEN</p>
+              <div class="ach-flow">
+                <div class="ach-flow-item current"><span>東京女子トレセン U12</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ach-photo">
+          <img src="moniter_lp/imajes/IMG_4988.JPG" alt="次女">
+        </div>
+      </div>
+
+      <!-- 長男：テキスト左・写真右 -->
+      <div class="ach-card">
+        <div class="ach-content">
+          <div class="ach-top">
+            <span class="ach-child">長男</span>
+            <h3 class="ach-title">川崎フロンターレ U18</h3>
+          </div>
+          <div class="ach-body">
+            <div>
+              <p class="ach-section-label">CAREER</p>
+              <div class="ach-flow">
+                <div class="ach-flow-item"><span>大森FC</span></div>
+                <div class="ach-flow-item"><span>川崎フロンターレ U12</span></div>
+                <div class="ach-flow-item"><span>川崎フロンターレ U15 生田</span></div>
+                <div class="ach-flow-item current"><span>川崎フロンターレ U18</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ach-photo">
+          <img src="moniter_lp/imajes/IMG_4004.jpeg" alt="長男">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<hr class="divider-line">
+
+
+
+<!-- ======== PAIN POINTS ======== -->
+<section class="pain-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">PAIN POINTS</span>
+      <h2>こんなことで<br>困っていませんか</h2>
+    </div>
+    <ul class="pain-list">
+      <li>子どもが本気でサッカーに取り組んでいるのに、どう関わればいいかわからない</li>
+      <li>「環境を整える」という言葉は聞くけれど、具体的に何をすれば良いかわからない</li>
+      <li>子どものモチベーションが試合の結果によって大きく波打つのをどうにかしたい</li>
+      <li>練習も頑張っているのに、セレクションや試合で結果が出ない</li>
+      <li>子どものことを思うと、つい口を出してしまったりイライラしてしまう</li>
+      <li>子どものサポートに追われて、気づけば自分のことが後回しになっている</li>
+    </ul>
+    <div class="pain-close">
+      <p>子どものために全力を尽くしているのに、うまくいかない。<br>その苦しさには、必ず理由があります。</p>
+      <strong>サポートの「在り方」を変えると、結果が変わります。</strong>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======== MID CTA 1 ======== -->
+<div class="mid-cta">
+  <div class="container">
+    <h2>まずはLINEでご相談ください</h2>
+    <p>質問だけでも大歓迎です。返信は24時間以内を目安にしています。</p>
+    <a href="https://lin.ee/WUN9iAu" class="btn-mid">LINEで無料相談する</a>
+  </div>
+</div>
+
+
+<!-- ======== BENEFITS ======== -->
+<section class="benefits-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">WHAT YOU GAIN</span>
+      <h2>この講座を受けると<br>変わること</h2>
+    </div>
+    <p class="benefit-lead">
+      「子どものために頑張っているのに苦しい」から、<br>
+      <em>「一緒に成長できる時間」</em>へ。
+    </p>
+    <ul class="benefit-list">
+      <li class="benefit-item">
+        <div class="benefit-num">01</div>
+        <div class="benefit-content">
+          <strong>子どもへの関わり方が具体的にわかる</strong>
+          <p>何をすれば良いかが明確になり、迷いながら動く時間がなくなります。</p>
+        </div>
+      </li>
+      <li class="benefit-item">
+        <div class="benefit-num">02</div>
+        <div class="benefit-content">
+          <strong>漠然とした不安が減る</strong>
+          <p>「うちの子、このままで大丈夫か」という根拠のない不安から抜け出せます。</p>
+        </div>
+      </li>
+      <li class="benefit-item">
+        <div class="benefit-num">03</div>
+        <div class="benefit-content">
+          <strong>子どもに対してイライラしにくくなる</strong>
+          <p>声のかけ方・気持ちの切り替え方を学ぶことで、感情的な反応が落ち着きます。</p>
+        </div>
+      </li>
+      <li class="benefit-item">
+        <div class="benefit-num">04</div>
+        <div class="benefit-content">
+          <strong>子どもが自信を持ってプレーできるようになる</strong>
+          <p>ママの在り方が整うと、子どもの表情とプレーが変わります。</p>
+        </div>
+      </li>
+      <li class="benefit-item">
+        <div class="benefit-num">05</div>
+        <div class="benefit-content">
+          <strong>結果につながる行動が選べるようになる</strong>
+          <p>感情任せのサポートから、目標から逆算したサポートへ切り替えられます。</p>
+        </div>
+      </li>
+    </ul>
+    <div class="benefit-close">
+      <p>子どもの夢を、一緒に追える親になる。</p>
+      <strong>それがこの講座のゴールです。</strong>
+    </div>
+  </div>
+</section>
+<hr class="divider-line">
+
+
+<!-- ======== MID CTA 2 ======== -->
+<div class="mid-cta">
+  <div class="container">
+    <h2>気になったらまずLINEへ</h2>
+    <p>申し込み前の質問・不安な点もお気軽にどうぞ。</p>
+    <a href="https://lin.ee/WUN9iAu" class="btn-mid">LINEで詳細を確認する</a>
+  </div>
+</div>
+
+
+<!-- ======== CURRICULUM ======== -->
+<section class="curriculum-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">CURRICULUM</span>
+      <h2>サービス内容</h2>
+      <p>「結果が出るサッカーママ育成アカデミー」は1ヶ月の集中プログラムです。<br>サッカーの知識は不要。お母さんのサポートの在り方を整えることに特化しています。</p>
+    </div>
+    <div class="curriculum-grid">
+      <div class="c-card">
+        <div class="c-accent-bar"></div>
+        <div class="c-content">
+          <h3>月3回 ZOOMセッション</h3>
+          <p>
+            <strong>第1回：目標設定とモチベーション</strong> — 子どもの目標をどう言語化し、どう維持するか。<br>
+            <strong>第2回：環境の整え方</strong> — 家庭環境・コンディション管理の具体的な手順。<br>
+            <strong>第3回：食について</strong> — 育成年代のアスリートに必要な食事と栄養の考え方。
+          </p>
+        </div>
+      </div>
+      <div class="c-card">
+        <div class="c-accent-bar"></div>
+        <div class="c-content">
+          <h3>月1回 ランチ会（東京都内）</h3>
+          <p>サッカーママ同士がリアルで集まり、悩みを共有する場。オンラインだけでは得られない仲間とのつながりが生まれます。ランチ代は別途ご負担ください。</p>
+        </div>
+      </div>
+      <div class="c-card">
+        <div class="c-accent-bar"></div>
+        <div class="c-content">
+          <h3>30分 個別相談 <span class="c-tag">特典</span></h3>
+          <p>お子さんの状況に合わせて、夏目りかが1対1でアドバイスします。「うちの子の場合はどうすれば？」という具体的な疑問をここで解消できます。</p>
+        </div>
+      </div>
+      <div class="c-card">
+        <div class="c-accent-bar"></div>
+        <div class="c-content">
+          <h3>オープンチャット</h3>
+          <p>同じ目標を持つサッカーママたちと情報交換・交流ができるグループチャット。試合前の不安も、良い報告も、分かち合える仲間ができます。</p>
+        </div>
+      </div>
+      <div class="c-card">
+        <div class="c-accent-bar"></div>
+        <div class="c-content">
+          <h3>理想のサッカーママになるためのロードマップ</h3>
+          <p>「今何をすれば良いか」が一目でわかるオリジナルのロードマップをお渡しします。月ごと・週ごとの行動指針として活用できます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider-line">
+
+
+<!-- ======== VOICE ======== -->
+<section class="voice-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">VOICE</span>
+      <h2>参加者の声</h2>
+    </div>
+    <div class="voice-placeholder">
+      <p>
+        ここに参加者のお声を入れてください。<br>
+        お名前（イニシャル可）、お子さんの年齢・状況、受講前後の変化などがあると<br>
+        読者に伝わりやすくなります。
+      </p>
+    </div>
+  </div>
+</section>
+<hr class="divider-line">
+
+
+<!-- ======== PRICE ======== -->
+<section class="price-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">PRICE</span>
+      <h2>ご参加費用</h2>
+    </div>
+    <div class="price-layout">
+      <div class="price-top">
+        <h2>結果が出るサッカーママ育成アカデミー<br>1ヶ月集中プログラム</h2>
+        <div class="price-figures">
+          <span class="price-original">¥50,000</span>
+          <span class="price-arrow">→</span>
+          <div>
+            <div class="price-main"><span>¥</span>30,000</div>
+            <p class="price-note">初回限定価格（税込）</p>
+          </div>
+        </div>
+      </div>
+      <div class="price-bottom">
+        <ul class="price-includes">
+          <li>月3回 ZOOMセッション（目標設定・環境・食）</li>
+          <li>月1回 ランチ会（東京都内 ／ ランチ代別途）</li>
+          <li>30分 個別相談（特典）</li>
+          <li>オープンチャットへの参加</li>
+          <li>理想のサッカーママになるためのロードマップ</li>
+        </ul>
+        <div class="price-cta">
+          <a href="https://lin.ee/WUN9iAu" class="btn">LINEで申し込む</a>
+          <p class="price-sub">分割払い不可 ／ お申し込みはLINEよりご連絡ください</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider-line">
+
+
+<!-- ======== FAQ ======== -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">FAQ</span>
+      <h2>よくある質問</h2>
+    </div>
+    <ul class="faq-list">
+      <li class="faq-item">
+        <p class="faq-q">サッカーをしているのが女の子でも受けられますか？</p>
+        <p class="faq-a">はい、大歓迎です。女子サッカーのサポートも経験していますので、安心してご参加ください。</p>
+      </li>
+      <li class="faq-item">
+        <p class="faq-q">サッカーのことがよくわからないのですが、ついていけますか？</p>
+        <p class="faq-a">はい、問題ありません。この講座はサッカーのノウハウを教える場ではなく、お母さんのサポートの在り方と考え方を整えることに特化しています。サッカーの知識は不要です。</p>
+      </li>
+      <li class="faq-item">
+        <p class="faq-q">分割払いはできますか？</p>
+        <p class="faq-a">申し訳ありません。1ヶ月の講座となりますので、分割払いはお受けしておりません。</p>
+      </li>
+      <li class="faq-item">
+        <p class="faq-q">ランチ会はどこで開催されますか？</p>
+        <p class="faq-a">東京都内での開催を予定しています。詳細な場所は、参加者の方に個別にご連絡します。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ======== END PHOTO ======== -->
+<div class="end-photo">
+  <img src="moniter_lp/imajes/IMG_0288-.jpg" alt="夏目りか">
+</div>
+<hr class="divider-line">
+
+
+<!-- ======== FINAL CTA ======== -->
+<section class="final-section">
+  <div class="container">
+    <span class="section-label" style="display:block; text-align:center;">APPLY</span>
+    <h2>子どもの夢を、<br>一緒に追いかけましょう。</h2>
+    <p class="lead">
+      サッカーの知識ゼロから3人の子どもをJ下部組織に合格させた<br>
+      実績と再現性あるノウハウを、あなたにお届けします。<br>
+      まずはLINEから、気軽にご相談ください。
+    </p>
+    <p class="price-badge">通常 ¥50,000 → <strong>初回限定 ¥30,000</strong></p>
+    <br>
+    <a href="https://lin.ee/WUN9iAu" class="btn" style="font-size:18px; padding: 20px 56px;">LINEで申し込む</a>
+    <p class="btn-note" style="margin-top:14px;">LINEでの質問・相談もお気軽に</p>
+
+    <hr class="divider-line" style="margin: 56px 0 40px;">
+
+    <p style="font-size:14px; color: var(--text-sub); margin-bottom:16px;">日々の投稿はInstagramでご確認いただけます。</p>
+    <a href="https://www.instagram.com/rika_athlete_mama_supportdiary" target="_blank" class="btn-outline">
+      Instagram を見る
+    </a>
+  </div>
+</section>
+
+
+<footer>
+  <p>夏目りか / 選ばれる子を育てるサッカーママ</p>
+  <p>
+    <a href="https://www.instagram.com/rika_athlete_mama_supportdiary" target="_blank">Instagram</a>
+    &nbsp;/&nbsp;
+    <a href="https://lin.ee/WUN9iAu" target="_blank">LINE お申し込み</a>
+  </p>
+  <p>&copy; 2025 Rika Natsume. All Rights Reserved.</p>
+</footer>
+
+<script>
+  const photos = document.querySelectorAll('.ach-photo');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  photos.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
